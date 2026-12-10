@@ -24,6 +24,30 @@
           "value": "归一化后的数列 $t^{-n}G_{t,n}$ 具有六项周期。这个分类刻画周期中的取值如何约束允许符号随指标奇偶性变化的多项式恒等式。取 $K=\\mathbb{Q}$ 即得有理系数的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The scale endpoints ±2, index zero, positive multiplier k=1, degree zero, and vanishing sequence values are included. The conditions exclude the scales 0 and ±1 and multiplier zero.",
+        "correspondence": {
+          "conclusion": "Existence of one fixed coefficient vector and one fixed mask satisfying every index is equivalent to k % 6 = 1. Reversing the sides of the written biconditional preserves both directions.",
+          "correspondence": "The frozen English statement and assumptions are byte-exact substrings of README. The submitted and returned bilingual text agree, and the frozen Target exactly matches the submitted Lean statement. The declaration multipliers_iff at the recorded revision has identical domain, definitions up to unfolding and conclusion.",
+          "definitions": "The integer recurrence uses order two, seeds (1,0), and ascending coefficients (-t²,t). The finite functions c and mask specify each coefficient and one parity bit for each degree from zero through k.",
+          "hypotheses": "The characteristic-zero field, integer scale restricted by 2 ≤ t.natAbs, positive natural multiplier, and nonnegative index agree with the dossier and both frozen-language statements.",
+          "reviewer": "site-review-kVgnmOKdqFqXVbRd61NeRd1Vy0fqSMxIjVxKfaKux8M",
+          "scope": "This is the explicitly archived specialization of the general problem in paper equations (9)–(10). The general classification and generalized identity questions have distinct scopes and remain separately recorded. The residue criterion is attributed to TrureTuring.",
+          "source_statement": "The frozen README identifies equations (9) and (10) and the multiplier and coefficient questions on page 2 of arXiv:2610.15131v1. The dossier explicitly specializes those questions to the displayed scaled six-period recurrence."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own recurrence. The separate proof imports the fixed TrureTuring declaration whose local evidence digest was checked. Target elaboration and proof verification are assigned to server admission and topic CI.",
+        "domains": "All recurrence values are integers. The equality is in an arbitrary characteristic-zero field through its canonical integer cast. Scale t is an integer, while indices and multipliers are natural numbers with k positive.",
+        "evidence": {
+          "audit_sha256": "bebf5957692647b5eaf6d16f3e0544eaa459a2f7e07864cec2c1d550ab611b99",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d0db7f05b9379b8831b317174eb2c20ad2b76657fc30f7898c3facd71ad902b"
+        },
+        "nonvacuity": "There are characteristic-zero fields such as ℚ, admissible scales such as 2 and -2, and admissible multipliers such as 1. The upstream theorem supplies the monomial witness for the allowed residue class.",
+        "preparer": "site-publication-88f250d71433c0d832bafc52cccd0d94c074996c",
+        "reviewer": "site-review-kVgnmOKdqFqXVbRd61NeRd1Vy0fqSMxIjVxKfaKux8M",
+        "source_sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+        "target_digest": "89ec90609b29e00b227d140f4815ca60cc596f91bad57a506b269d38c7302cf3"
+      },
       "source": {
         "authors": [
           "Joey Glampe",
@@ -38,7 +62,7 @@
         "revision": "88f250d71433c0d832bafc52cccd0d94c074996c",
         "sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89ec90609b29e00b227d140f4815ca60cc596f91bad57a506b269d38c7302cf3"
     }
   }
