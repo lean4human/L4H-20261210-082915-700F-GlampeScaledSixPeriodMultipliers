@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero has value one and index one has value zero. The recurrence starts at n=0, and negative scales including t=-2 remain in the domain.",
+      "clause": "integer-recurrence",
+      "conclusion": "The value at n+2 is t times the value at n+1 minus t² times the value at n. Both the frozen formula and Lean specify the same sequence.",
+      "definitions": "LinearRecurrence has order 2 and the ascending coefficient vector ![-(t ^ 2), t]. Applying mkSol to ![1, 0] implements the integer seeds and the exact displayed recurrence.",
+      "dependencies": "Mathlib LinearRecurrence.mkSol supplies the recursively determined solution from the specified order, coefficients, and initial vector over integers.",
+      "hypotheses": "The seeds 1 and 0 satisfy the nonzero-pair condition in paper equation (9). The scale hypothesis ensures both recurrence coefficients t and -t² are nonzero.",
+      "nonvacuity": "The seed pair is explicitly given and defines a sequence by second-order recursion. The admissible integer scales include both t=2 and t=-2.",
+      "quantifiers": "The sequence is defined for each integer scale t satisfying the absolute-value restriction, and for the full natural-number index domain.",
+      "scope_and_credit": "Glampe and coauthors define general gibonacci sequences in equation (9). The TrureTuring dossier fixes the particular seeds and recurrence parameters used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scale endpoints ±2 and multiplier k=1 are included. The scales 0 and ±1 and multiplier k=0 are excluded. Index n=0 is included.",
+      "clause": "quantified-domains",
+      "conclusion": "The equivalence is required for each allowed choice of K, t and k. The domain assumptions precede the entire equivalence, including the existence and residue directions.",
+      "definitions": "The natural absolute value t.natAbs expresses |t| on integers. The index n and multiplier k use ℕ, while the sequence values remain in ℤ until canonically cast to K.",
+      "dependencies": "Mathlib provides the characteristic-zero field class, Int.natAbs and canonical integer casts, including injectivity of the integer embedding into a characteristic-zero field.",
+      "hypotheses": "The assumptions are exactly [Field K], [CharZero K], 2 ≤ t.natAbs and 0 < k. The index n is unrestricted in ℕ, so no extra positivity condition is imposed on it.",
+      "nonvacuity": "The rational field ℚ has characteristic zero, and t=2 and k=1 satisfy the numerical hypotheses. The quantified domains therefore include actual instances.",
+      "quantifiers": "The target ranges over every field K of characteristic zero, every allowed integer scale t, and every natural-number multiplier k with 0 < k. The identity later ranges over every natural n.",
+      "scope_and_credit": "The paper asks about integer gibonacci recurrences and positive multipliers. The dossier states the characteristic-zero field version and the explicit scale constraint for this specialized question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is present, with the zeroth power interpreted as one. Zero sequence values are allowed, and n=0 makes every sign factor one. The permitted k=1 is included in the forward and reverse directions.",
+      "clause": "fixed-coefficients-and-iff",
+      "conclusion": "The frozen text states the residue-one condition if and only if the identity exists. Lean puts existence on the left and k % 6 = 1 on the right of ↔. This is the same biconditional with both implications preserved.",
+      "definitions": "Fin (k+1) enumerates 0 through k. The summand c i multiplied by if mask i then (-1 : K)^n else 1 and by the cast sequence value to i.val represents c_i(-1)^{n ε_i}(G_{t,n} cast)^i.",
+      "dependencies": "Mathlib finite sums, natural powers, Bool and integer casts implement the displayed identity. The fixed TrureTuring multipliers_iff has precisely this proposition after unfolding the identically defined recurrence.",
+      "hypotheses": "The equality uses the same recurrence, field, scale and positive multiplier as the preceding quantifiers. All integer sequence values are cast into K and each mask entry is Boolean.",
+      "nonvacuity": "The fixed theorem supplies c_k=1, every other coefficient zero and an all-false mask for admissible multipliers. In particular k=1 has an immediate identity witness.",
+      "quantifiers": "Existential functions c and mask both have domain Fin (k+1) and occur before ∀ n : ℕ. Thus all k+1 coefficients and sign bits, possibly depending on K, t and k, are fixed across the index.",
+      "scope_and_credit": "Equation (10) permits a parity factor on coefficients. The paper asks the general multiplier and coefficient questions. The exact residue classification and its monomial witness are credited to TrureTuring for the dossier family only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d0db7f05b9379b8831b317174eb2c20ad2b76657fc30f7898c3facd71ad902b",
+  "repository": "lean4human/L4H-20261210-082915-700F-GlampeScaledSixPeriodMultipliers",
+  "reviewer_operation": "site-review-kVgnmOKdqFqXVbRd61NeRd1Vy0fqSMxIjVxKfaKux8M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical clauses of the frozen specialized statement were reviewed against equations (9) and (10), the exact dossier specialization, the decoded bilingual publication content, and the identical Target.lean bytes. The three anchored clauses account for sequence construction, field and parameter domains, sign and coefficient quantifiers, full index range, and both directions of the residue classification. The paper’s general questions and the later TrureTuring result have separately recorded scope and credit. The proposed Lean proposition covers the complete specialized question.",
+  "source_digest": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+  "target_id": "proposition"
+}
