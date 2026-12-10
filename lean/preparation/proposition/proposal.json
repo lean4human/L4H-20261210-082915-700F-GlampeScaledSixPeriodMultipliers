@@ -1,0 +1,91 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $t$ with $|t|\\ge 2$, define the integer sequence $(G_{t,n})_{n\\ge 0}$ by\n\n$$G_{t,0}=1,\\qquad G_{t,1}=0,\\qquad G_{t,n+2}=tG_{t,n+1}-t^2G_{t,n}\\quad(n\\ge 0).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "private def glampeRecurrence (t : ℤ) : LinearRecurrence ℤ where\n  order := 2\n  coeffs := ![-(t ^ 2), t]\n\nprivate def glampeScaledGibonacci (t : ℤ) : ℕ → ℤ :=\n  (glampeRecurrence t).mkSol ![1, 0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scale $t$ is an integer with $|t|\\ge 2$. The index $n$ is a natural number including zero, and $k\\ge 1$. The recurrence is over the integers, and the identity is in a field $K$ of characteristic zero.",
+      "id": "quantified-domains",
+      "lean_fragment": "  ∀ (K : Type*) [Field K] [CharZero K] (t : ℤ), 2 ≤ t.natAbs →\n    ∀ (k : ℕ), 0 < k →\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K$ be a field of characteristic zero, write $\\overline{x}$ for the image of $x\\in\\mathbb{Z}$ in $K$, and let $k$ be a positive integer. Prove that $k\\equiv 1\\pmod{6}$ if and only if there exist coefficients $c_0,\\ldots,c_k\\in K$ and bits $\\varepsilon_0,\\ldots,\\varepsilon_k\\in\\{0,1\\}$, all independent of $n$, such that the following identity holds for every $n\\ge 0$.\n\n$$\\overline{G_{t,kn}}=\\sum_{i=0}^{k} c_i(-1)^{n\\varepsilon_i}\\left(\\overline{G_{t,n}}\\right)^i.$$",
+      "id": "fixed-coefficients-and-iff",
+      "lean_fragment": "      (∃ (c : Fin (k + 1) → K) (mask : Fin (k + 1) → Bool), ∀ n : ℕ,\n        (glampeScaledGibonacci t (k * n) : K) =\n          ∑ i, c i * (if mask i then (-1 : K) ^ n else 1) *\n            (glampeScaledGibonacci t n : K) ^ i.val) ↔ k % 6 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88f250d71433c0d832bafc52cccd0d94c074996c",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the integer recurrence, all characteristic-zero fields, and polynomial identities of degree at most the positive multiplier with fixed parity-dependent coefficients. It formalizes the classification by the residue one modulo six, with the upstream existence witness available for every allowed multiplier.",
+      "credit": "Joey Glampe, Aryaman Joshi, Swagat Malla, Matthew Richey and Matthew Wright posed the general questions in arXiv:2610.15131v1, Section 1, page 2. TrureTuring supplies the specialized classification in multipliers_iff at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The normalized sequence of the archived recurrence repeats six residue values. Determining admissible multipliers answers a concrete instance of the general polynomial-identity questions after equation (10), including rational coefficients as a special case.",
+      "statement": "For every integer $t$ with $|t|\\ge 2$, define the integer sequence $(G_{t,n})_{n\\ge 0}$ by\n\n$$G_{t,0}=1,\\qquad G_{t,1}=0,\\qquad G_{t,n+2}=tG_{t,n+1}-t^2G_{t,n}\\quad(n\\ge 0).$$\n\nLet $K$ be a field of characteristic zero, write $\\overline{x}$ for the image of $x\\in\\mathbb{Z}$ in $K$, and let $k$ be a positive integer. Prove that $k\\equiv 1\\pmod{6}$ if and only if there exist coefficients $c_0,\\ldots,c_k\\in K$ and bits $\\varepsilon_0,\\ldots,\\varepsilon_k\\in\\{0,1\\}$, all independent of $n$, such that the following identity holds for every $n\\ge 0$.\n\n$$\\overline{G_{t,kn}}=\\sum_{i=0}^{k} c_i(-1)^{n\\varepsilon_i}\\left(\\overline{G_{t,n}}\\right)^i.$$",
+      "title": "Multipliers for polynomial identities of a scaled six-period recurrence"
+    },
+    "zh": {
+      "contribution": "目标固定整数递推、任意特征为零的域，以及次数至多为正乘数且各系数仅允许随指标奇偶性变号的恒等式。形式化结论为乘数模六余一的充要条件，上游声明同时提供允许乘数的存在性见证。",
+      "credit": "Joey Glampe、Aryaman Joshi、Swagat Malla、Matthew Richey 和 Matthew Wright 在 arXiv:2610.15131v1 第 1 节第 2 页提出一般问题。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 multipliers_iff 声明中解决档案指定的递推特例。",
+      "motivation": "档案所固定递推的归一化数列具有六项周期。分类允许的乘数，回答了论文式 (10) 后一般多项式恒等式问题的一个具体子族，并包含有理系数情形。",
+      "statement": "对每个满足 $|t|\\ge 2$ 的整数 $t$，按下式定义整数数列 $(G_{t,n})_{n\\ge 0}$。\n\n$$G_{t,0}=1,\\qquad G_{t,1}=0,\\qquad G_{t,n+2}=tG_{t,n+1}-t^2G_{t,n}\\quad(n\\ge 0).$$\n\n设 $K$ 是特征为零的域，用 $\\overline{x}$ 表示整数 $x$ 在 $K$ 中的像，并取正整数 $k$。证明 $k\\equiv 1\\pmod{6}$ 当且仅当存在系数 $c_0,\\ldots,c_k\\in K$ 和符号位 $\\varepsilon_0,\\ldots,\\varepsilon_k\\in\\{0,1\\}$，它们均与 $n$ 无关，使下式对每个 $n\\ge 0$ 成立。\n\n$$\\overline{G_{t,kn}}=\\sum_{i=0}^{k} c_i(-1)^{n\\varepsilon_i}\\left(\\overline{G_{t,n}}\\right)^i.$$",
+      "title": "缩放六周期递推的多项式恒等式乘数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082915-700F-GlampeScaledSixPeriodMultipliers",
+  "review_scope": {
+    "boundary_cases": "The scale endpoints ±2, index zero, positive multiplier k=1, degree zero, and vanishing sequence values are included. The conditions exclude the scales 0 and ±1 and multiplier zero.",
+    "correspondence": {
+      "conclusion": "Existence of one fixed coefficient vector and one fixed mask satisfying every index is equivalent to k % 6 = 1. Reversing the sides of the written biconditional preserves both directions.",
+      "correspondence": "The frozen English statement and assumptions are byte-exact substrings of README. The submitted and returned bilingual text agree, and the frozen Target exactly matches the submitted Lean statement. The declaration multipliers_iff at the recorded revision has identical domain, definitions up to unfolding and conclusion.",
+      "definitions": "The integer recurrence uses order two, seeds (1,0), and ascending coefficients (-t²,t). The finite functions c and mask specify each coefficient and one parity bit for each degree from zero through k.",
+      "hypotheses": "The characteristic-zero field, integer scale restricted by 2 ≤ t.natAbs, positive natural multiplier, and nonnegative index agree with the dossier and both frozen-language statements.",
+      "reviewer": "site-review-kVgnmOKdqFqXVbRd61NeRd1Vy0fqSMxIjVxKfaKux8M",
+      "scope": "This is the explicitly archived specialization of the general problem in paper equations (9)–(10). The general classification and generalized identity questions have distinct scopes and remain separately recorded. The residue criterion is attributed to TrureTuring.",
+      "source_statement": "The frozen README identifies equations (9) and (10) and the multiplier and coefficient questions on page 2 of arXiv:2610.15131v1. The dossier explicitly specializes those questions to the displayed scaled six-period recurrence."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own recurrence. The separate proof imports the fixed TrureTuring declaration whose local evidence digest was checked. Target elaboration and proof verification are assigned to server admission and topic CI.",
+    "domains": "All recurrence values are integers. The equality is in an arbitrary characteristic-zero field through its canonical integer cast. Scale t is an integer, while indices and multipliers are natural numbers with k positive.",
+    "nonvacuity": "There are characteristic-zero fields such as ℚ, admissible scales such as 2 and -2, and admissible multipliers such as 1. The upstream theorem supplies the monomial witness for the allowed residue class.",
+    "preparer": "site-publication-88f250d71433c0d832bafc52cccd0d94c074996c",
+    "reviewer": "site-review-kVgnmOKdqFqXVbRd61NeRd1Vy0fqSMxIjVxKfaKux8M",
+    "source_sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+    "target_digest": "89ec90609b29e00b227d140f4815ca60cc596f91bad57a506b269d38c7302cf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joey Glampe",
+      "Aryaman Joshi",
+      "Swagat Malla",
+      "Matthew Richey",
+      "Matthew Wright"
+    ],
+    "locator": "§1, p. 2 (PDF p. 2), equations (9)–(10) and the questions “Given a gibonacci sequence, for which values of k do such identities exist? How are the coefficients obtained?”",
+    "path": "README.md",
+    "prior_credit": "Glampe, Joshi, Malla, Richey, and Wright posed the general multiplier and coefficient questions after (10). TrureTuring’s fixed theorem multipliers_iff proves the classification for the recurrence with initial values $(1,0)$ and coefficients $(t,-t^2)$ for $|t|\\ge 2$. For $k\\equiv1\\pmod{6}$ the proof uses $c_k=1$, all other coefficients zero, and all sign bits zero.",
+    "revision": "88f250d71433c0d832bafc52cccd0d94c074996c",
+    "sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0"
+  },
+  "source_digest": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+  "sources": {
+    "README.md": {
+      "sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def glampeRecurrence (t : ℤ) : LinearRecurrence ℤ where\n  order := 2\n  coeffs := ![-(t ^ 2), t]\n\nprivate def glampeScaledGibonacci (t : ℤ) : ℕ → ℤ :=\n  (glampeRecurrence t).mkSol ![1, 0]\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [CharZero K] (t : ℤ), 2 ≤ t.natAbs →\n    ∀ (k : ℕ), 0 < k →\n      (∃ (c : Fin (k + 1) → K) (mask : Fin (k + 1) → Bool), ∀ n : ℕ,\n        (glampeScaledGibonacci t (k * n) : K) =\n          ∑ i, c i * (if mask i then (-1 : K) ^ n else 1) *\n            (glampeScaledGibonacci t n : K) ^ i.val) ↔ k % 6 = 1\n",
+    "state": "preparing",
+    "target_digest": "89ec90609b29e00b227d140f4815ca60cc596f91bad57a506b269d38c7302cf3"
+  },
+  "target_id": "proposition"
+}
